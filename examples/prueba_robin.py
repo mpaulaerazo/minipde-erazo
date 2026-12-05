@@ -4,7 +4,7 @@ from minipde.linear_solvers import thomas
 lower = [-8, -8, -8]            # diagonal de abajo
 diag  = [16, 16, 16, 18]        # diagonal principal
 upper = [-8, -8, -8]            # diagonal de arriba
-b     = [260, 100, 100, 230]    # lado derecho
+b = [210, 100, 150, 280]   # lado derecho
 
 u_thomas = thomas(lower, diag, upper, b)
 
