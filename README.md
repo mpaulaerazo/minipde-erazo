@@ -71,3 +71,39 @@ python examples/nonlinear_system_demo.py
 python examples/nonlinear_poisson_1d.py
 python -m pytest -q
 ```
+
+
+## Actividad 1: Difusión estacionaria con conductividad variable
+
+Resuelve `-(k u')' = q` en `0 < x < L`, con Dirichlet en `x = 0` y Robin en `x = L`,
+mediante diferencias finitas conservativas.
+
+### Archivos principales
+
+| Contenido | Ubicación |
+|---|---|
+| Modelo, ensamblaje y balance | `src/minipde/models/diffusion_stationary.py` |
+| Datos de los casos | `src/minipde/models/activity1_cases.py` |
+| Fronteras | `src/minipde/boundary_conditions.py` |
+| Solver de Thomas | `src/minipde/linear_solvers.py` |
+| Ejecución completa | `examples/activity1_diffusion.py` |
+| Pruebas | `tests/test_diffusion_stationary.py` |
+| Figuras y tabla | `figures/` |
+
+### Instalación
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # En Windows: .venv\Scripts\activate
+python -m pip install -e ".[dev]"
+```
+
+### Ejecución
+
+```bash
+pytest -q
+python examples/activity1_diffusion.py
+```
+
+El script imprime el estudio de convergencia y el caso físico (zapata de concreto),
+y guarda las figuras y la tabla en `figures/`.
