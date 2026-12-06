@@ -24,3 +24,12 @@ def q_manufactured(x):
 
 # Robin: -k(L) u'(L) = H (u(L) - u_inf)
 U_INF_MANUFACTURED = 20.0 - 1.5 * 10.0 * np.pi / H
+
+
+# --- Caso físico: zapata de concreto (valores supuestos) ---
+U_INF_PHYSICAL = 18.0  # aire, °C
+
+
+def q_physical(x):
+    """Calor de hidratación idealizado como uniforme, W/m^3."""
+    return 400.0 * np.ones_like(x)
